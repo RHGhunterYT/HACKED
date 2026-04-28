@@ -7,7 +7,7 @@
     <style>
         body {
             background-color: black;
-            color: #00ff00; /* Classic hacker green */
+            color: #00ff00;
             font-family: 'Courier New', Courier, monospace;
             font-size: 18px;
             padding: 20px;
@@ -22,6 +22,12 @@
             font-weight: bold; 
             font-size: 24px;
         }
+        .highlight {
+            color: #fff;
+            background-color: #00ff00;
+            color: black;
+            font-weight: bold;
+        }
         .blink { 
             animation: blinker 1s linear infinite; 
         }
@@ -35,11 +41,21 @@
     <script>
         const terminal = document.getElementById('terminal');
         
+        // Generates a random, fake IP address
+        const generateIP = () => {
+            return `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+        };
+
+        const targetIP = generateIP();
+        
         // The script of fake hacking messages
         const messages = [
             "Initializing breach protocol...",
             "Establishing secure connection... SUCCESS",
             "Bypassing target firewall... SUCCESS",
+            "Tracing network packets...",
+            `> TARGET IP IDENTIFIED: <span class='highlight'>${targetIP}</span>`,
+            "> Routing connection through proxy servers... [DONE]",
             "Injecting payload... SUCCESS",
             "Root access granted.",
             "Analyzing local directories...",
@@ -61,38 +77,35 @@
 
         let messageIndex = 0;
 
-        // Function to type out the messages one by one with random delays
         function printMessage() {
             if (messageIndex < messages.length) {
                 terminal.innerHTML += messages[messageIndex] + "<br>";
                 window.scrollTo(0, document.body.scrollHeight);
                 messageIndex++;
                 
-                // Random delay between 400ms and 1500ms to make it look like it's "processing"
+                // Random delay between 400ms and 1500ms
                 let delay = Math.random() * 1100 + 400; 
+                
+                // Add a slightly longer dramatic pause right after finding the IP
+                if (messageIndex === 5) delay += 1000; 
+
                 setTimeout(printMessage, delay);
             } else {
-                // Once messages are done, start the fast scrolling hex code
                 setTimeout(startDataDump, 1000);
             }
         }
 
-        // Function to create a fast, never-ending stream of random numbers and letters
         function startDataDump() {
             setInterval(() => {
                 let randomData = "";
                 for(let i = 0; i < 15; i++) {
-                    // Generates random memory addresses / hex strings
                     randomData += "0x" + Math.random().toString(16).substr(2, 8).toUpperCase() + "  ";
                 }
                 terminal.innerHTML += randomData + "<br>";
-                
-                // Keep scrolling to the bottom
                 window.scrollTo(0, document.body.scrollHeight);
-            }, 35); // Very fast interval
+            }, 35); 
         }
 
-        // Start the prank after a short 1 second delay
         setTimeout(printMessage, 1000);
     </script>
 </body>
