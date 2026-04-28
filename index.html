@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Error</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00; /* Classic hacker green */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            padding: 20px;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        #terminal {
+            white-space: pre-wrap;
+        }
+        .red { 
+            color: red; 
+            font-weight: bold; 
+            font-size: 24px;
+        }
+        .blink { 
+            animation: blinker 1s linear infinite; 
+        }
+        @keyframes blinker { 
+            50% { opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+    <script>
+        const terminal = document.getElementById('terminal');
+        
+        // The script of fake hacking messages
+        const messages = [
+            "Initializing breach protocol...",
+            "Establishing secure connection... SUCCESS",
+            "Bypassing target firewall... SUCCESS",
+            "Injecting payload... SUCCESS",
+            "Root access granted.",
+            "Analyzing local directories...",
+            "Extracting system files:",
+            "  > Downloading passwords.txt... [DONE]",
+            "  > Downloading browser_history.dat... [DONE]",
+            "  > Downloading financial_records.csv... [DONE]",
+            "  > Downloading private_photos.zip... [DONE]",
+            "Encrypting local hard drive...",
+            "<br><span class='red blink'>WARNING: CRITICAL SYSTEM BREACH DETECTED</span><br>",
+            "Initiating remote data wipe in:",
+            "5...",
+            "4...",
+            "3...",
+            "2...",
+            "1...",
+            "WIPE FAILED. INITIATING DATA DUMP OVERRIDE..."
+        ];
+
+        let messageIndex = 0;
+
+        // Function to type out the messages one by one with random delays
+        function printMessage() {
+            if (messageIndex < messages.length) {
+                terminal.innerHTML += messages[messageIndex] + "<br>";
+                window.scrollTo(0, document.body.scrollHeight);
+                messageIndex++;
+                
+                // Random delay between 400ms and 1500ms to make it look like it's "processing"
+                let delay = Math.random() * 1100 + 400; 
+                setTimeout(printMessage, delay);
+            } else {
+                // Once messages are done, start the fast scrolling hex code
+                setTimeout(startDataDump, 1000);
+            }
+        }
+
+        // Function to create a fast, never-ending stream of random numbers and letters
+        function startDataDump() {
+            setInterval(() => {
+                let randomData = "";
+                for(let i = 0; i < 15; i++) {
+                    // Generates random memory addresses / hex strings
+                    randomData += "0x" + Math.random().toString(16).substr(2, 8).toUpperCase() + "  ";
+                }
+                terminal.innerHTML += randomData + "<br>";
+                
+                // Keep scrolling to the bottom
+                window.scrollTo(0, document.body.scrollHeight);
+            }, 35); // Very fast interval
+        }
+
+        // Start the prank after a short 1 second delay
+        setTimeout(printMessage, 1000);
+    </script>
+</body>
+</html>
